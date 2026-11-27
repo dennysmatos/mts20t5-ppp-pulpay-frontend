@@ -63,8 +63,8 @@ O que é validado automaticamente pela suíte `tests/frontend.test.js`:
 4. Consumo determinístico da propriedade `message` nos erros `400`, `409`, `422`, `500` e falhas de rede (`RN-FE-03`).
 5. Respostas dos endpoints Express (`/health`, `/config.js`, `/api/config`, `/vendor/bulma/bulma.min.css`, `/favicon.svg`), presença de todos os seletores `data-testid`, seção estática *"Quem Somos"* e player de vídeo em loop.
 
-### 3.2 Testes End-to-End (E2E) Web com Cypress
-As 4 suítes E2E localizadas em `cypress/e2e/` automatizam os 14 Casos de Teste da especificação **[Casos de Teste (ISO/IEC/IEEE 29119-3)](Casos-de-Teste-ISO-29119-3)**:
+### 3.2 Testes End-to-End (E2E) Web com Cypress (`v16.4.0` — Nativo Apple Silicon `arm64`)
+O projeto utiliza o **Cypress `^16.4.0`** com binário nativo `Mach-O 64-bit arm64` para processadores **Apple Silicon (M1/M2/M3/M4)** — sem necessidade de Rosetta 2 — e compatibilidade multiplataforma (Linux/Windows/macOS). As 4 suítes E2E localizadas em `cypress/e2e/` automatizam os 14 Casos de Teste da especificação **[Casos de Teste (ISO/IEC/IEEE 29119-3)](Casos-de-Teste-ISO-29119-3)**:
 - `cypress/e2e/01-auth.cy.js`: Route Guards (`CT-04`), Cadastro de Lojista com máscara CNPJ (`CT-01`), Valor Limite de senha fraca (`CT-02`), Login inválido (`CT-03`) e interceptação de sessão expirada `401` (`RN-FE-01`).
 - `cypress/e2e/02-accounts.cy.js`: Empty State (`RN-FE-06`), Criação de Carteira BRL (`CT-05`), Trava de saldo negativo (`CT-06`) e Moeda não suportada (`CT-07`).
 - `cypress/e2e/03-transactions.cy.js`: Cobrança `PAID` e máquina de estados `PENDING` (`CT-08`, `CT-12`), Saldo insuficiente em saídas (`CT-09`), Replay Idempotente `200 OK` (`CT-10`) e Estorno (`REFUND`) com modal de confirmação (`CT-11`).

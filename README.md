@@ -30,7 +30,7 @@ O projeto foi concebido seguindo princípios de **Design for Testability (Padrã
   - Configuração de ambiente desacoplada via variável `VITE_API_BASE_URL` (padrão `http://localhost:3000`), injetada dinamicamente pelo endpoint `/config.js`.
 - **Testes Automatizados (Unitários, Integração e E2E Web com Cypress):**
   - Executor nativo `node:test` + `node:assert/strict` com cobertura superior a **96%** nas camadas de servidor, cliente HTTP e formatadores/validadores (`npm test` / `npm run test:coverage`).
-  - **Cypress 13 (`cypress/e2e/*.cy.js`)** com 4 suítes E2E cobrindo os 14 Casos de Teste da especificação **ISO/IEC/IEEE 29119-3** (`npm run test:e2e`, `npm run cy:run`, `npm run cy:open`).
+  - **Cypress 16 (`^16.4.0` — suporte nativo Apple Silicon `darwin-arm64` e multiplataforma)** em `cypress/e2e/*.cy.js`, com 4 suítes E2E cobrindo os 14 Casos de Teste da especificação **ISO/IEC/IEEE 29119-3** (`npm run test:e2e`, `npm run cy:run`, `npm run cy:open`).
 
 ---
 

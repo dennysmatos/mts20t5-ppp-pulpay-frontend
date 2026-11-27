@@ -11,7 +11,7 @@ O **PulPay (`pulsar payments`)** é um ecossistema completo de **Hub de Pagament
 
 | Camada | Repositório | Porta Local | Tecnologias Principais |
 | :--- | :--- | :---: | :--- |
-| **Frontend Web (`ppp-pulpay-frontend`)** | `mts20t5-ppp-pulpay-frontend` | `4000` | Node.js, Express, HTML5 Semântico, Bulma CSS v1, Design Tokens (Dark/Light Mode), Fetch API |
+| **Frontend Web (`ppp-pulpay-frontend`)** | `mts20t5-ppp-pulpay-frontend` | `4000` | Node.js, Express, HTML5 Semântico, Bulma CSS v1, Design Tokens (Dark/Light Mode), Fetch API, Cypress 16 (`arm64` Apple Silicon) |
 | **Backend API (`ppp-pulpay-backend`)** | `mts20t5-ppp-pulpay-backend` | `3000` | Node.js, Express, JWT (`jsonwebtoken`), `bcryptjs`, `node:crypto` (HMAC SHA-256), OpenAPI 3.0 (`/api-docs`), Persistência JSON (`data/database.json`) |
 
 ---
