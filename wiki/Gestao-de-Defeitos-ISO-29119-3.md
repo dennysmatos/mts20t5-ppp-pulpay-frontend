@@ -26,7 +26,7 @@ Todos os defeitos estão formalmente registrados e rastreados na aba **[Issues d
   <tbody>
     <tr>
       <td align="center"><strong><code>DEF&#8209;01</code></strong></td>
-      <td align="center"><a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/5"><strong>Issue&nbsp;#5</strong></a></td>
+      <td align="center"><a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/1"><strong>Issue&nbsp;#1</strong></a></td>
       <td>Formulário de nova transação dispara requisição HTTP para a API mesmo após validação local detectar valor menor ou igual a zero</td>
       <td align="center">Média</td>
       <td align="center">Baixa</td>
@@ -35,7 +35,7 @@ Todos os defeitos estão formalmente registrados e rastreados na aba **[Issues d
     </tr>
     <tr>
       <td align="center"><strong><code>DEF&#8209;02</code></strong></td>
-      <td align="center"><a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/6"><strong>Issue&nbsp;#6</strong></a></td>
+      <td align="center"><a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/2"><strong>Issue&nbsp;#2</strong></a></td>
       <td>Transação recém-criada não é exibida na tabela de extrato quando há um filtro de status divergente ativo</td>
       <td align="center">Baixa</td>
       <td align="center">Baixa</td>
@@ -44,7 +44,7 @@ Todos os defeitos estão formalmente registrados e rastreados na aba **[Issues d
     </tr>
     <tr>
       <td align="center"><strong><code>DEF&#8209;03</code></strong></td>
-      <td align="center"><a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/7"><strong>Issue&nbsp;#7</strong></a></td>
+      <td align="center"><a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/3"><strong>Issue&nbsp;#3</strong></a></td>
       <td>Formulário de cadastro de webhook permite submissão com todos os checkboxes de eventos desmarcados</td>
       <td align="center">Média</td>
       <td align="center">Média</td>
@@ -53,7 +53,7 @@ Todos os defeitos estão formalmente registrados e rastreados na aba **[Issues d
     </tr>
     <tr>
       <td align="center"><strong><code>DEF&#8209;04</code></strong></td>
-      <td align="center"><a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/8"><strong>Issue&nbsp;#8</strong></a></td>
+      <td align="center"><a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/4"><strong>Issue&nbsp;#4</strong></a></td>
       <td>Botão Copiar do campo Segredo HMAC copia chave padrão da plataforma quando o input está em branco</td>
       <td align="center">Média</td>
       <td align="center">Média</td>
@@ -67,14 +67,14 @@ Todos os defeitos estão formalmente registrados e rastreados na aba **[Issues d
 
 ## Detalhamento dos Defeitos (Modelo ISO/IEC/IEEE 29119-3)
 
-### Defeito 01 (`DEF-01` — [GitHub Issue #5](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/5))
+### Defeito 01 (`DEF-01` — [GitHub Issue #1](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/1))
 Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.
 
 <table>
   <tbody>
     <tr>
       <th width="200" align="left">ID</th>
-      <td><code>DEF&#8209;01</code> (<a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/5">GitHub Issue #5</a>)</td>
+      <td><code>DEF&#8209;01</code> (<a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/1">GitHub Issue #1</a>)</td>
     </tr>
     <tr>
       <th align="left">Título</th>
@@ -101,7 +101,7 @@ Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.
       <td>
         • Código-fonte: <code>public/js/app.js</code> (bloco de validação <code>if (amount &lt;= 0)</code> sem instrução de retorno)<br/>
         • Relatório de Sessão Exploratória: <a href="Relatorio-de-Sessao-Test-Charter">Sessão 01 (Transações, Idempotência e Estornos)</a><br/>
-        • Issue no GitHub: <a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/5">https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/5</a>
+        • Issue no GitHub: <a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/1">https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/1</a>
       </td>
     </tr>
     <tr>
@@ -132,14 +132,14 @@ Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.
 
 ---
 
-### Defeito 02 (`DEF-02` — [GitHub Issue #6](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/6))
+### Defeito 02 (`DEF-02` — [GitHub Issue #2](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/2))
 Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.
 
 <table>
   <tbody>
     <tr>
       <th width="200" align="left">ID</th>
-      <td><code>DEF&#8209;02</code> (<a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/6">GitHub Issue #6</a>)</td>
+      <td><code>DEF&#8209;02</code> (<a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/2">GitHub Issue #2</a>)</td>
     </tr>
     <tr>
       <th align="left">Título</th>
@@ -166,7 +166,7 @@ Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.
       <td>
         • Código-fonte: <code>public/js/app.js</code> (chamada <code>fetchAndRenderTransactions(currentFilters)</code> ao final de <code>handleCreateTransactionSubmit</code>)<br/>
         • Relatório de Sessão Exploratória: <a href="Relatorio-de-Sessao-Test-Charter">Sessão 01 (Transações, Idempotência e Estornos)</a><br/>
-        • Issue no GitHub: <a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/6">https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/6</a>
+        • Issue no GitHub: <a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/2">https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/2</a>
       </td>
     </tr>
     <tr>
@@ -197,14 +197,14 @@ Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.
 
 ---
 
-### Defeito 03 (`DEF-03` — [GitHub Issue #7](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/7))
+### Defeito 03 (`DEF-03` — [GitHub Issue #3](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/3))
 Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.
 
 <table>
   <tbody>
     <tr>
       <th width="200" align="left">ID</th>
-      <td><code>DEF&#8209;03</code> (<a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/7">GitHub Issue #7</a>)</td>
+      <td><code>DEF&#8209;03</code> (<a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/3">GitHub Issue #3</a>)</td>
     </tr>
     <tr>
       <th align="left">Título</th>
@@ -231,7 +231,7 @@ Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.
       <td>
         • Código-fonte: <code>public/js/app.js</code> (função <code>handleCreateWebhookSubmit</code> não valida <code>selectedEvents.length === 0</code>)<br/>
         • Relatório de Sessão Exploratória: <a href="Relatorio-de-Sessao-Test-Charter">Sessão 02 (Gestão de Carteiras e Simulador de Webhooks HMAC)</a><br/>
-        • Issue no GitHub: <a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/7">https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/7</a>
+        • Issue no GitHub: <a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/3">https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/3</a>
       </td>
     </tr>
     <tr>
@@ -262,14 +262,14 @@ Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.
 
 ---
 
-### Defeito 04 (`DEF-04` — [GitHub Issue #8](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/8))
+### Defeito 04 (`DEF-04` — [GitHub Issue #4](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/4))
 Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.
 
 <table>
   <tbody>
     <tr>
       <th width="200" align="left">ID</th>
-      <td><code>DEF&#8209;04</code> (<a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/8">GitHub Issue #8</a>)</td>
+      <td><code>DEF&#8209;04</code> (<a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/4">GitHub Issue #4</a>)</td>
     </tr>
     <tr>
       <th align="left">Título</th>
@@ -296,7 +296,7 @@ Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.
       <td>
         • Código-fonte: <code>public/js/app.js</code> (listener de <code>btn-copy-secret</code>)<br/>
         • Relatório de Sessão Exploratória: <a href="Relatorio-de-Sessao-Test-Charter">Sessão 02 (Gestão de Carteiras e Simulador de Webhooks HMAC)</a><br/>
-        • Issue no GitHub: <a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/8">https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/8</a>
+        • Issue no GitHub: <a href="https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/4">https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/4</a>
       </td>
     </tr>
     <tr>
@@ -324,3 +324,4 @@ Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.
     </tr>
   </tbody>
 </table>
+

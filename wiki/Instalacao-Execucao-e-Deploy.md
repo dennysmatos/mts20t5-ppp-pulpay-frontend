@@ -43,12 +43,13 @@ API_BASE_URL=http://localhost:3000
 
 ---
 
-## 3. Executando os Testes Automatizados e Cobertura
+## 3. Executando os Testes Automatizados (Unitários, Cobertura e E2E Cypress)
 
-O projeto utiliza o executor nativo `node:test` e `node:assert/strict`:
+O projeto conta com duas camadas complementares de testes automatizados:
 
+### 3.1 Testes Unitários e de Integração (`node:test`)
 ```bash
-# Executa as 3 suítes e 14 testes automatizados
+# Executa as 3 suítes e 14 testes automatizados de servidor, cliente HTTP e formatadores
 npm test
 
 # Executa os testes gerando o relatório detalhado de cobertura (> 96%)
@@ -61,6 +62,22 @@ O que é validado automaticamente pela suíte `tests/frontend.test.js`:
 3. Ciclo de vida da sessão JWT, injeção automática do header `Authorization: Bearer <token>` e interceptação global de `401 Unauthorized` (`RN-FE-01`).
 4. Consumo determinístico da propriedade `message` nos erros `400`, `409`, `422`, `500` e falhas de rede (`RN-FE-03`).
 5. Respostas dos endpoints Express (`/health`, `/config.js`, `/api/config`, `/vendor/bulma/bulma.min.css`, `/favicon.svg`), presença de todos os seletores `data-testid`, seção estática *"Quem Somos"* e player de vídeo em loop.
+
+### 3.2 Testes End-to-End (E2E) Web com Cypress
+As 4 suítes E2E localizadas em `cypress/e2e/` automatizam os 14 Casos de Teste da especificação **[Casos de Teste (ISO/IEC/IEEE 29119-3)](Casos-de-Teste-ISO-29119-3)**:
+- `cypress/e2e/01-auth.cy.js`: Route Guards (`CT-04`), Cadastro de Lojista com máscara CNPJ (`CT-01`), Valor Limite de senha fraca (`CT-02`), Login inválido (`CT-03`) e interceptação de sessão expirada `401` (`RN-FE-01`).
+- `cypress/e2e/02-accounts.cy.js`: Empty State (`RN-FE-06`), Criação de Carteira BRL (`CT-05`), Trava de saldo negativo (`CT-06`) e Moeda não suportada (`CT-07`).
+- `cypress/e2e/03-transactions.cy.js`: Cobrança `PAID` e máquina de estados `PENDING` (`CT-08`, `CT-12`), Saldo insuficiente em saídas (`CT-09`), Replay Idempotente `200 OK` (`CT-10`) e Estorno (`REFUND`) com modal de confirmação (`CT-11`).
+- `cypress/e2e/04-webhooks-and-ui.cy.js`: Validação de URL de Webhook (`CT-13`), Simulador HMAC SHA-256 (`CT-14`), alternância Dark/Light Theme e seção estática *"Quem Somos"*.
+
+```bash
+# Inicia automaticamente o servidor Express na porta 4000 e executa todas as suítes Cypress em modo headless
+npm run test:e2e
+
+# Ou, caso o servidor já esteja rodando na porta 4000:
+npm run cy:run
+npm run cy:open
+```
 
 ---
 

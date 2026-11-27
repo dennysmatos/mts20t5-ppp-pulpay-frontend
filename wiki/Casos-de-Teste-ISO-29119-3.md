@@ -114,10 +114,10 @@ Os casos de teste abaixo cobrem as Regras de Negócio do Frontend (`RN-FE-01` a 
 
 Durante a execução dos Casos de Teste e das Sessões Exploratórias ([Relatório de Sessão - Test Charter SBTM](Relatorio-de-Sessao-Test-Charter)), foram identificados e registrados 4 defeitos na aba **[Issues do GitHub](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues)**, documentados em detalhes na página **[Gestão de Defeitos (ISO/IEC/IEEE 29119-3)](Gestao-de-Defeitos-ISO-29119-3)**:
 
-- **[DEF-01 (Issue #5)](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/5)** — Vinculado ao `CT-08` e `SBTM-S01`
-- **[DEF-02 (Issue #6)](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/6)** — Vinculado aos `CT-08`, `CT-12` e `SBTM-S01`
-- **[DEF-03 (Issue #7)](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/7)** — Vinculado ao `CT-13` e `SBTM-S02`
-- **[DEF-04 (Issue #8)](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/8)** — Vinculado ao `CT-14` e `SBTM-S02`
+- **[DEF-01 (Issue #1)](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/1)** — Vinculado ao `CT-08` e `SBTM-S01`
+- **[DEF-02 (Issue #2)](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/2)** — Vinculado aos `CT-08`, `CT-12` e `SBTM-S01`
+- **[DEF-03 (Issue #3)](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/3)** — Vinculado ao `CT-13` e `SBTM-S02`
+- **[DEF-04 (Issue #4)](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues/4)** — Vinculado ao `CT-14` e `SBTM-S02`
 
 ---
 

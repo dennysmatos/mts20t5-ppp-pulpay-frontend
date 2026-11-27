@@ -28,8 +28,9 @@ O projeto foi concebido seguindo princípios de **Design for Testability (Padrã
   - **CSS3 Customizado (`public/css/styles.css`):** Sistema de *Design Tokens* (CSS Custom Properties) para suporte nativo a **Light Theme** e **Dark Theme** (`html[data-theme="dark"]`), navbar fixa no topo (`is-fixed-top`) e efeitos de hover com curva `cubic-bezier(0.22, 1, 0.36, 1)`.
 - **Integração com a API Backend (`ppp-pulpay-backend`):**
   - Configuração de ambiente desacoplada via variável `VITE_API_BASE_URL` (padrão `http://localhost:3000`), injetada dinamicamente pelo endpoint `/config.js`.
-- **Testes Automatizados:**
-  - Executor nativo `node:test` + `node:assert/strict` com cobertura superior a **96%** nas camadas de servidor, cliente HTTP e formatadores/validadores.
+- **Testes Automatizados (Unitários, Integração e E2E Web com Cypress):**
+  - Executor nativo `node:test` + `node:assert/strict` com cobertura superior a **96%** nas camadas de servidor, cliente HTTP e formatadores/validadores (`npm test` / `npm run test:coverage`).
+  - **Cypress 13 (`cypress/e2e/*.cy.js`)** com 4 suítes E2E cobrindo os 14 Casos de Teste da especificação **ISO/IEC/IEEE 29119-3** (`npm run test:e2e`, `npm run cy:run`, `npm run cy:open`).
 
 ---
 
@@ -37,6 +38,17 @@ O projeto foi concebido seguindo princípios de **Design for Testability (Padrã
 
 ```text
 ppp-pulpay-frontend/
+├── cypress/
+│   ├── e2e/
+│   │   ├── 01-auth.cy.js               # Testes E2E de Autenticação e Route Guards (CT-01 a CT-04)
+│   │   ├── 02-accounts.cy.js           # Testes E2E de Carteiras BRL e Validações 422 (CT-05 a CT-07)
+│   │   ├── 03-transactions.cy.js       # Testes E2E de Transações, Idempotência e Estorno (CT-08 a CT-12)
+│   │   └── 04-webhooks-and-ui.cy.js    # Testes E2E de Webhooks HMAC, Dark/Light Theme e Quem Somos (CT-13 e CT-14)
+│   ├── fixtures/
+│   │   └── pulpayData.json             # Massa de dados determinística para testes E2E
+│   └── support/
+│       ├── commands.js                 # Custom Commands (cy.getByTestId, cy.mockAuthenticatedSession)
+│       └── e2e.js                      # Inicialização global de suporte do Cypress
 ├── public/
 │   ├── css/
 │   │   └── styles.css          # Design tokens (Light/Dark Theme), animações de hover e semântica visual
@@ -45,14 +57,17 @@ ppp-pulpay-frontend/
 │   │   ├── formatters.js       # Formatação BRL (pt-BR), datas dd/MM/yyyy HH:mm:ss, máscara CPF/CNPJ e XSS escape
 │   │   └── app.js              # Controlador SPA, Route Guards, Dark Mode e módulos RN-FE-01 a RN-FE-12
 │   └── index.html              # Interface única com barra fixa, modais e atributos data-testid para QA
+├── scripts/
+│   └── run-e2e.js              # Orquestrador que sobe o servidor Express na porta 4000 e executa o Cypress
 ├── src/
 │   ├── app.js                  # Servidor Express, headers de segurança HTTP, /config.js, /health e rotas SPA
 │   └── server.js               # Inicialização na porta 4000 e carregamento nativo de variáveis .env
 ├── tests/
 │   └── frontend.test.js        # Suíte de testes unitários e de integração (14 testes automatizados)
-├── wiki/                       # Páginas estruturadas para a aba Wiki do GitHub (Home, Sidebar, Footer e Guias)
+├── wiki/                       # Páginas estruturadas para a aba Wiki do GitHub (ISO-29119-3, SBTM, Issues e Guias)
 ├── .env.example
 ├── .gitignore
+├── cypress.config.js
 ├── LICENSE
 ├── package.json
 └── README.md
@@ -209,10 +224,14 @@ Sugestões de cenários de teste E2E para execução integrada (Frontend porta `
    - **Aplicação Web:** `http://localhost:4000`
    - **Healthcheck Frontend:** `http://localhost:4000/health`
 
-5. Execute os testes automatizados e relatório de cobertura:
+5. Execute os testes automatizados (Unitários, Cobertura e E2E Web com Cypress):
    ```bash
+   # Testes unitários e de integração Express (node:test)
    npm test
    npm run test:coverage
+
+   # Testes End-to-End (E2E) Web no navegador com Cypress (inicia o servidor :4000 automaticamente)
+   npm run test:e2e
    ```
 
 ---
@@ -222,11 +241,14 @@ Sugestões de cenários de teste E2E para execução integrada (Frontend porta `
 Toda a documentação modularizada para a aba **Wiki** do GitHub encontra-se estruturada no diretório [`wiki/`](wiki/) deste repositório, consolidando a visão Full-Stack (`ppp-pulpay-frontend` + `ppp-pulpay-backend`):
 
 - **[Home.md](wiki/Home.md):** Visão geral do ecossistema **PulPay (`pulsar payments`)**, contexto didático da **Mentoria 2.0 (Turma 5) — Júlio de Lima** e índice navegável.
-- **[Arquitetura-e-Integracao.md](wiki/Arquitetura-e-Integracao.md):** Diagrama de sequência Full-Stack (Porta `4000` ↔ Porta `3000`), injeção de `VITE_API_BASE_URL`, cliente HTTP `api.js` e segurança OWASP.
+- **[Arquitetura-e-Integracao.md](wiki/Arquitetura-e-Integracao.md):** Diagrama de sequência Full-Stack (Porta `4000` e Porta `3000`), injeção de `VITE_API_BASE_URL`, cliente HTTP `api.js` e segurança OWASP.
 - **[Regras-de-Negocio-e-Contratos.md](wiki/Regras-de-Negocio-e-Contratos.md):** Matriz de rastreabilidade (`RN-FE-01` a `RN-FE-12`), diagrama de estados (`PENDING`, `PAID`, `FAILED`, `REFUNDED`) e catálogo completo de contratos de erro (`400`, `401`, `404`, `409`, `422`, `500`).
 - **[Guia-de-Testabilidade-QA-e-E2E.md](wiki/Guia-de-Testabilidade-QA-e-E2E.md):** Catálogo completo de seletores `data-testid` por módulo e aplicação prática das heurísticas de teste da Mentoria 2.0.
+- **[Casos-de-Teste-ISO-29119-3.md](wiki/Casos-de-Teste-ISO-29119-3.md):** Especificação formal dos 14 Casos de Teste (`CT-01` a `CT-14`) baseada na norma **ISO/IEC/IEEE 29119-3**.
+- **[Relatorio-de-Sessao-Test-Charter.md](wiki/Relatorio-de-Sessao-Test-Charter.md):** Relatórios de sessões de testes exploratórios baseados em *Session-Based Test Management (SBTM — Jon Bach)*.
+- **[Gestao-de-Defeitos-ISO-29119-3.md](wiki/Gestao-de-Defeitos-ISO-29119-3.md):** Catálogo de defeitos (`DEF-01` a `DEF-04`) no padrão **ISO/IEC/IEEE 29119-3** vinculados diretamente às **[Issues #1 a #4 do GitHub](https://github.com/dennysmatos/mts20t5-ppp-pulpay-frontend/issues)**.
 - **[Design-System-e-Identidade-Visual.md](wiki/Design-System-e-Identidade-Visual.md):** Paleta de cores oficial do Brandbook PulPay, logotipo vetorial SVG, Dark/Light Theme, *Floating Glass Mobile Drawer* e seção estática *"Quem Somos"* com player de vídeo em loop.
-- **[Instalacao-Execucao-e-Deploy.md](wiki/Instalacao-Execucao-e-Deploy.md):** Guia de execução integrada, cobertura de testes e instruções para sincronização direta com o repositório `.wiki.git` do GitHub.
+- **[Instalacao-Execucao-e-Deploy.md](wiki/Instalacao-Execucao-e-Deploy.md):** Guia de execução integrada, suítes de testes (`node:test` e Cypress E2E) e instruções para sincronização direta com o repositório `.wiki.git` do GitHub.
 - **[_Sidebar.md](wiki/_Sidebar.md) & [_Footer.md](wiki/_Footer.md):** Menu lateral e rodapé padronizados para renderização nativa na aba Wiki do GitHub.
 
 ---
