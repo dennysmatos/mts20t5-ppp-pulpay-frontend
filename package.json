@@ -11,7 +11,10 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "test": "node --test --test-concurrency=1 'tests/**/*.test.js'",
-    "test:coverage": "node --test --test-concurrency=1 --experimental-test-coverage 'tests/**/*.test.js'"
+    "test:coverage": "node --test --test-concurrency=1 --experimental-test-coverage 'tests/**/*.test.js'",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test:e2e": "node scripts/run-e2e.js"
   },
   "repository": {
     "type": "git",
@@ -33,5 +36,8 @@
     "bulma": "^1.0.2",
     "express": "^4.21.2",
     "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "cypress": "13.17.0"
   }
 }
