@@ -26,8 +26,9 @@ O projeto foi concebido seguindo princípios de **Design for Testability (Padrã
   - **HTML5 Semântico** com atributos ARIA (`role="alert"`, `role="status"`, `aria-live="polite"`, `aria-live="assertive"`) e associação explícita `<label for="...">`.
   - **Bulma CSS v1.0** servido localmente (`/vendor/bulma/bulma.min.css`) sem dependência de CDNs externas (execução 100% determinística em ambientes isolados de CI/CD).
   - **CSS3 Customizado (`public/css/styles.css`):** Sistema de *Design Tokens* (CSS Custom Properties) para suporte nativo a **Light Theme** e **Dark Theme** (`html[data-theme="dark"]`), navbar fixa no topo (`is-fixed-top`) e efeitos de hover com curva `cubic-bezier(0.22, 1, 0.36, 1)`.
-- **Integração com a API Backend (`ppp-pulpay-backend`):**
-  - Configuração de ambiente desacoplada via variável `VITE_API_BASE_URL` (padrão `http://localhost:3000`), injetada dinamicamente pelo endpoint `/config.js`.
+- **Integração com a API Backend (`ppp-pulpay-backend` + PostgreSQL Aiven.io):**
+  - Configuração de ambiente desacoplada via variável `VITE_API_BASE_URL` (local `http://localhost:3000` ou produção `https://pulpay-backend.vercel.app`), injetada dinamicamente pelo endpoint `/config.js`.
+  - Persistência de dados do ecossistema gerenciada no **PostgreSQL Cloud da Aiven.io** (via `pg.Pool` com conexão criptografada `sslmode=require` e Certificado CA X.509 na camada Backend, mantendo zero credenciais sensíveis no Frontend).
 - **Testes Automatizados (Unitários, Integração e E2E Web com Cypress):**
   - Executor nativo `node:test` + `node:assert/strict` com cobertura superior a **96%** nas camadas de servidor, cliente HTTP e formatadores/validadores (`npm test` / `npm run test:coverage`).
   - **Cypress 16 (`^16.4.0` — suporte nativo Apple Silicon `darwin-arm64` e multiplataforma)** em `cypress/e2e/*.cy.js`, com 4 suítes E2E cobrindo os 14 Casos de Teste da especificação **ISO/IEC/IEEE 29119-3** (`npm run test:e2e`, `npm run cy:run`, `npm run cy:open`).
@@ -240,8 +241,8 @@ Sugestões de cenários de teste E2E para execução integrada (Frontend porta `
 
 Toda a documentação modularizada para a aba **Wiki** do GitHub encontra-se estruturada no diretório [`wiki/`](wiki/) deste repositório, consolidando a visão Full-Stack (`ppp-pulpay-frontend` + `ppp-pulpay-backend`):
 
-- **[Home.md](wiki/Home.md):** Visão geral do ecossistema **PulPay (`pulsar payments`)**, contexto didático da **Mentoria 2.0 (Turma 5) — Júlio de Lima** e índice navegável.
-- **[Arquitetura-e-Integracao.md](wiki/Arquitetura-e-Integracao.md):** Diagrama de sequência Full-Stack (Porta `4000` e Porta `3000`), injeção de `VITE_API_BASE_URL`, cliente HTTP `api.js` e segurança OWASP.
+- **[Home.md](wiki/Home.md):** Visão geral do ecossistema **PulPay (`pulsar payments`)**, contexto didático da **Mentoria 2.0 (Turma 5) — Júlio de Lima**, integração com **PostgreSQL na Aiven.io** e índice navegável.
+- **[Arquitetura-e-Integracao.md](wiki/Arquitetura-e-Integracao.md):** Diagrama de sequência Full-Stack (Frontend `:4000` / Vercel, Backend `:3000` / Vercel e **PostgreSQL Cloud Aiven.io**), injeção de `VITE_API_BASE_URL`, cliente HTTP `api.js` e segurança OWASP.
 - **[Regras-de-Negocio-e-Contratos.md](wiki/Regras-de-Negocio-e-Contratos.md):** Matriz de rastreabilidade (`RN-FE-01` a `RN-FE-12`), diagrama de estados (`PENDING`, `PAID`, `FAILED`, `REFUNDED`) e catálogo completo de contratos de erro (`400`, `401`, `404`, `409`, `422`, `500`).
 - **[Guia-de-Testabilidade-QA-e-E2E.md](wiki/Guia-de-Testabilidade-QA-e-E2E.md):** Catálogo completo de seletores `data-testid` por módulo e aplicação prática das heurísticas de teste da Mentoria 2.0.
 - **[Casos-de-Teste-ISO-29119-3.md](wiki/Casos-de-Teste-ISO-29119-3.md):** Especificação formal dos 14 Casos de Teste (`CT-01` a `CT-14`) baseada na norma **ISO/IEC/IEEE 29119-3**.

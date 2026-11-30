@@ -9,17 +9,17 @@ O **PulPay (`pulsar payments`)** é um ecossistema completo de **Hub de Pagament
 
 ## Ecossistema de Repositórios
 
-| Camada | Repositório | Porta Local | Tecnologias Principais |
+| Camada | Repositório | Porta Local / Produção | Tecnologias Principais |
 | :--- | :--- | :---: | :--- |
-| **Frontend Web (`ppp-pulpay-frontend`)** | `mts20t5-ppp-pulpay-frontend` | `4000` | Node.js, Express, HTML5 Semântico, Bulma CSS v1, Design Tokens (Dark/Light Mode), Fetch API, Cypress 16 (`arm64` Apple Silicon) |
-| **Backend API (`ppp-pulpay-backend`)** | `mts20t5-ppp-pulpay-backend` | `3000` | Node.js, Express, JWT (`jsonwebtoken`), `bcryptjs`, `node:crypto` (HMAC SHA-256), OpenAPI 3.0 (`/api-docs`), Persistência JSON (`data/database.json`) |
+| **Frontend Web (`ppp-pulpay-frontend`)** | `mts20t5-ppp-pulpay-frontend` | `:4000`<br>`pulpay.qatec.com.br` | Node.js, Express, HTML5 Semântico, Bulma CSS v1, Design Tokens (Dark/Light Mode), Fetch API, Cypress 16 (`arm64` Apple Silicon), Vercel Serverless |
+| **Backend API (`ppp-pulpay-backend`)** | `mts20t5-ppp-pulpay-backend` | `:3000`<br>`pulpay-backend.vercel.app` | Node.js, Express, JWT (`jsonwebtoken`), `bcryptjs`, `node:crypto` (HMAC SHA-256), OpenAPI 3.0 (`/api-docs`), **PostgreSQL Cloud na Aiven.io** (`pg` Pool com SSL/TLS e Certificado CA X.509) |
 
 ---
 
 ## Navegação Rápida da Wiki
 
 1. **[Arquitetura e Integração Full-Stack](Arquitetura-e-Integracao)**
-   - Fluxo entre Navegador/Ferramenta E2E, Servidor Express Frontend (`:4000`) e API REST Backend (`:3000`), injeção de variáveis de ambiente (`VITE_API_BASE_URL`), headers de segurança OWASP e deploy Serverless na Vercel.
+   - Fluxo entre Navegador/Ferramenta E2E, Servidor Express Frontend (`:4000` / Vercel), API REST Backend (`:3000` / Vercel) e **PostgreSQL gerenciado na Aiven Cloud**, injeção de variáveis de ambiente (`VITE_API_BASE_URL`), isolamento de credenciais de banco e headers de segurança OWASP.
 2. **[Regras de Negócio e Máquina de Estados (`RN-FE-01` a `RN-FE-12`)](Regras-de-Negocio-e-Contratos)**
    - Rastreabilidade completa entre requisitos funcionais (`RF01` a `RF04`), regras de negócio do frontend (`RN-FE-01` a `RN-FE-12`), regras financeiras do backend (`RN01` a `RN05`) e tabela de contratos de erro HTTP (`400`, `401`, `404`, `409`, `422`, `500`).
 3. **[Guia de Testabilidade QA, Seletores `data-testid` e Heurísticas (Mentoria 2.0)](Guia-de-Testabilidade-QA-e-E2E)**
@@ -47,13 +47,13 @@ flowchart TB
         HTTP["Cliente HTTP (api.js) • Injeção Bearer JWT & Interceptador 401"]
     end
 
-    subgraph Server["Camada de Domínio & Persistência (Porta 3000)"]
+    subgraph Server["Camada de Domínio & Persistência Cloud (Porta 3000 / Vercel)"]
         API["Pulsar Payments REST API (Express + Swagger OpenAPI 3.0)"]
         SVC["Services (Auth, Accounts BRL, Transactions & Idempotency, Webhooks HMAC)"]
-        DB[("Persistência Local Determinística\n(data/database.json)")]
+        DB[("PostgreSQL Cloud\n(Aiven.io • SSL/TLS + CA X.509)")]
     end
 
     UI --> SPA --> HTTP
     HTTP -- "JSON + Authorization: Bearer <token>\n+ Idempotency-Key" --> API
-    API --> SVC --> DB
+    API --> SVC -- "Pool pg (Queries Parametrizadas)" --> DB
 ```

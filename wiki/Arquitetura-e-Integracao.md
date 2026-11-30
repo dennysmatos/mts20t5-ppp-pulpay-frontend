@@ -10,19 +10,24 @@ Esta página descreve a arquitetura da Aplicação Web **PulPay (`ppp-pulpay-fro
 sequenceDiagram
     autonumber
     actor Lojista as Lojista / Agente E2E (Cypress/Playwright)
-    participant FE as Servidor Express Frontend (:4000)
+    participant FE as Servidor Express Frontend (:4000 / Vercel)
     participant SPA as Cliente JS (app.js / api.js)
-    participant BE as API Backend Pulsar Payments (:3000)
+    participant BE as API Backend Pulsar Payments (:3000 / Vercel)
+    participant PG as PostgreSQL Cloud (Aiven.io SSL/TLS)
 
     Lojista->>FE: GET /login (ou /dashboard, /accounts, /transactions, /webhooks)
     FE-->>Lojista: HTML5 + Bulma CSS (/vendor/bulma/bulma.min.css) + styles.css
     SPA->>FE: GET /config.js
-    FE-->>SPA: window.__PULSAR_CONFIG__ = { VITE_API_BASE_URL: "http://localhost:3000" }
+    FE-->>SPA: window.__PULSAR_CONFIG__ = { VITE_API_BASE_URL }
     Lojista->>SPA: Preenche credenciais e aciona [data-testid="btn-submit-auth"]
     SPA->>BE: POST /auth/login { email, password }
+    BE->>PG: SELECT * FROM merchants WHERE email = $1 (Pool pg via TLS CA)
+    PG-->>BE: Registro do Lojista
     BE-->>SPA: 200 OK { token, type: "Bearer", expiresIn: "1d", merchant }
     SPA->>SPA: Salva sessão em localStorage e aplica Route Guard -> /dashboard
     SPA->>BE: GET /accounts, GET /transactions, GET /webhooks (Authorization: Bearer <token>)
+    BE->>PG: Queries parametrizadas isoladas por merchantId
+    PG-->>BE: Registros das tabelas accounts, transactions e webhooks
     BE-->>SPA: 200 OK (Payloads JSON isolados por merchantId)
 ```
 
@@ -50,8 +55,10 @@ sequenceDiagram
 - **`public/js/app.js` (Controlador SPA & Módulos de Negócio):**
   - Gerencia Route Guards client-side, alternância de tema (Dark/Light), menu mobile flutuante, controle do player de vídeo da seção *"Quem Somos"* e os 4 domínios funcionais do Pulsar Payments.
 
-### 2.2 Camada Backend (`ppp-pulpay-backend` — Porta `3000`)
-- Arquitetura em camadas (**Routes → Controllers → Services → Models → Persistence JSON**):
+### 2.2 Camada Backend (`ppp-pulpay-backend` — Porta `3000` / Vercel + PostgreSQL Aiven.io)
+- Arquitetura em camadas (**Routes → Controllers → Services → Models → PostgreSQL Pool na Aiven Cloud**):
+  - **Persistência Relacional Gerenciada (Aiven.io PostgreSQL):** Conexão gerenciada via `pg.Pool` com criptografia `sslmode=require`, validação de Certificado CA X.509 (`PG_CA_CERT`), auto-migração (`CREATE TABLE IF NOT EXISTS` e índices para `merchants`, `accounts`, `transactions` e `webhooks` com colunas `JSONB` para `metadata`, `events` e `deliveryLogs`) e *seed* inicial automático. Em execução de testes unitários (`NODE_ENV=test`), utiliza um adaptador em memória isolado para não afetar a base produtiva na Aiven.
+  - **Isolamento de Dados Sensíveis:** Todas as credenciais do banco (`DATABASE_URL`, `PG_HOST`, `PG_PORT`, `PG_DATABASE`, `PG_USER`, `PG_PASSWORD`, `PG_CA_CERT`), bem como `JWT_SECRET` e `WEBHOOK_SECRET`, ficam armazenadas e criptografadas exclusivamente no ambiente servidor do Backend. O Frontend Web consome apenas a URL pública da API (`VITE_API_BASE_URL`).
   - **Auth (`/auth/register`, `/auth/login`):** Hashing de senha com `bcryptjs` (salt `10`) e emissão de JWT assinado.
   - **Accounts (`/accounts`, `/accounts/:id`):** Carteiras exclusivas em `BRL` com trava contra saldo inicial negativo.
   - **Transactions (`/transactions`, `/transactions/:id`, `/transactions/:id/refund`):** Motor de crédito/débito, controle de `Idempotency-Key` e máquina de estados de estorno.

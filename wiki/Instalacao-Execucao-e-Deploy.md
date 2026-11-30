@@ -4,17 +4,18 @@ Este guia apresenta o passo a passo para executar o ecossistema **PulPay (`pulsa
 
 ---
 
-## 1. Executando o Ecossistema Completo Localmente
+## 1. Executando o Ecossistema Completo Localmente e em Produção (Aiven PostgreSQL)
 
-### Passo 1 — Iniciar a API Backend (`ppp-pulpay-backend` na porta `3000`)
-Em um terminal, acesse o diretório do backend:
+### Passo 1 — Iniciar a API Backend (`ppp-pulpay-backend` na porta `3000` conectada ao PostgreSQL Aiven.io)
+Em um terminal, acesse o diretório do backend (certifique-se de que as variáveis de conexão do **PostgreSQL da Aiven Cloud** como `DATABASE_URL` / `PG_HOST`, `PG_USER`, `PG_PASSWORD` e `PG_CA_CERT` estejam configuradas no `.env` do backend):
 ```bash
 cd ../ppp-pulpay-backend
 npm install
 npm start
 ```
-- A API estará disponível em `http://localhost:3000`
-- Documentação interativa Swagger UI: `http://localhost:3000/api-docs`
+- A API estará disponível localmente em `http://localhost:3000` (e em produção na Vercel em `https://pulpay-backend.vercel.app`)
+- Documentação interativa Swagger UI: `http://localhost:3000/api-docs` (Produção: `https://pulpay-backend.vercel.app/api-docs/#/`)
+- Healthcheck do Backend e status do PostgreSQL: `http://localhost:3000/health` (Produção: `https://pulpay-backend.vercel.app/health`)
 
 ### Passo 2 — Iniciar a Aplicação Web Frontend (`ppp-pulpay-frontend` na porta `4000`)
 Em outro terminal, acesse o diretório do frontend:
@@ -23,23 +24,29 @@ cd ../ppp-pulpay-frontend
 npm install
 npm start
 ```
-- A Aplicação Web estará disponível em `http://localhost:4000`
+- A Aplicação Web estará disponível localmente em `http://localhost:4000` (e em produção na Vercel em `https://pulpay.qatec.com.br`)
 - Healthcheck do Frontend: `http://localhost:4000/health`
 - Configuração dinâmica injetada: `http://localhost:4000/config.js`
 
 ---
 
-## 2. Variáveis de Ambiente (`.env`)
+## 2. Variáveis de Ambiente (`.env`) e Isolamento de Credenciais
 
 O arquivo `.env` na raiz do `ppp-pulpay-frontend` (criado a partir do `.env.example`) suporta:
 
 ```env
 PORT=4000
+
+# Ambiente Local (Desenvolvimento)
 VITE_API_BASE_URL=http://localhost:3000
 API_BASE_URL=http://localhost:3000
+
+# Ambiente de Produção (Vercel -> Backend conectado ao PostgreSQL na Aiven Cloud)
+# VITE_API_BASE_URL=https://pulpay-backend.vercel.app
+# API_BASE_URL=https://pulpay-backend.vercel.app
 ```
 
-> Na **Vercel**, basta configurar a variável de ambiente `VITE_API_BASE_URL` apontando para a URL pública onde o backend (`ppp-pulpay-backend`) estiver hospedado.
+> **Segurança e Dados Sensíveis:** Na **Vercel**, o projeto Frontend (`pulpay`) utiliza apenas `VITE_API_BASE_URL=https://pulpay-backend.vercel.app` e `API_BASE_URL=https://pulpay-backend.vercel.app`. As credenciais sensíveis do banco de dados **PostgreSQL da Aiven.io** (`DATABASE_URL`, `PG_PASSWORD`, `PG_CA_CERT`) permanecem isoladas e criptografadas exclusivamente nas variáveis de ambiente do projeto Backend (`pulpay-backend`).
 
 ---
 
